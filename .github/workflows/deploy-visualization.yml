@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'spd_ph_vi/**'
+      - 'webgl_studio/**'
       - '.github/workflows/deploy-visualization.yml'
   workflow_dispatch:
 
@@ -28,12 +28,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Check for the site entry point
-        run: test -s spd_ph_vi/index.html
+        run: test -s webgl_studio/index.html
       - uses: actions/configure-pages@v5
       - name: Upload the visualization folder
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./spd_ph_vi
+          path: ./webgl_studio
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
