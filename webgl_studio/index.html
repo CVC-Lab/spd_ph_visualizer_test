@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPD-pH-VI WebGL Explorer: Constrained Metriplectic & Port-Hamiltonian Flows</title>
+  <link rel="stylesheet" href="css/studio.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>SPD-pH-VI Interactive WebGL &amp; Statistical Physics Explorer</h1>
+      <p>Constrained Metriplectic / Port-Hamiltonian Wasserstein Variational Flows</p>
+    </div>
+    <div class="toolbar">
+      <button id="btnPlayPause">Pause</button>
+      <button id="btnStep">Step</button>
+      <button id="btnReset">Reset</button>
+      <button id="btnExport" class="primary">Export Writeup PNG (2x DPI)</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="1">1. Conjecture 1: General-Covariance Trap &amp; Active Port</button>
+    <button class="tab-btn" data-tab="2">2. Open Problem 2: 3D Brockett-Poisson Stiefel k-PCA</button>
+    <button class="tab-btn" data-tab="3">3. Symplectic Energy-Shell Outlier Filter &amp; Sparse DP</button>
+  </nav>
+
+  <main class="workspace">
+    <div class="panel">
+      <div class="panel-header" id="glPanelTitle">WebGL Viewport</div>
+      <canvas id="glCanvas"></canvas>
+    </div>
+    <div class="panel">
+      <div class="panel-header" id="chartPanelTitle">Live Statistical Telemetry</div>
+      <canvas id="chartCanvas"></canvas>
+    </div>
+  </main>
+
+  <section class="controls-bar">
+    <div class="control-panel" id="controls-tab1">
+      <button id="btnProbeToggle">Port Mode: Coherent (+,+,+,+) [Constructive]</button>
+      <div class="ctrl-group">
+        <label>Oversampled Dual Gate r <span id="valROver">20 (s^2=16)</span></label>
+        <input type="range" id="sliderROver" min="4" max="40" step="1" value="20" />
+      </div>
+      <div class="ctrl-group">
+        <label>Off-Support Friction gamma_off <span id="valGammaOff">4.5</span></label>
+        <input type="range" id="sliderGammaOff" min="0.2" max="8.0" step="0.1" value="4.5" />
+      </div>
+    </div>
+
+    <div class="control-panel hidden" id="controls-tab2">
+      <div class="ctrl-group">
+        <label>Brockett Weight Ratio mu_1 / mu_2 <span id="valMuRatio">2.00</span></label>
+        <input type="range" id="sliderMuRatio" min="1.00" max="3.00" step="0.05" value="2.00" />
+      </div>
+      <div class="ctrl-group">
+        <label>Initial Stiefel Gauge Angle theta_0 <span id="valTheta0">48 deg</span></label>
+        <input type="range" id="sliderTheta0" min="-80" max="80" step="1" value="48" />
+      </div>
+    </div>
+
+    <div class="control-panel hidden" id="controls-tab3">
+      <div class="ctrl-group">
+        <label>Active Sparse Dual Fiber |F_t| <span id="valFiber">|F|=36</span></label>
+        <input type="range" id="sliderFiber" min="16" max="1000" step="4" value="36" />
+      </div>
+      <div class="ctrl-group">
+        <label>Energy-Shell Half-Width tau_H <span id="valTauH">1.10</span></label>
+        <input type="range" id="sliderTauH" min="0.40" max="3.20" step="0.05" value="1.10" />
+      </div>
+      <div class="ctrl-group">
+        <label>Privacy Budget epsilon <span id="valEps">1.00</span></label>
+        <input type="range" id="sliderEps" min="0.25" max="3.00" step="0.05" value="1.00" />
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="hud-pill" id="hudMetric1">--</div>
+      <div class="hud-pill" id="hudMetric2">--</div>
+      <div class="hud-pill" id="hudMetric3">--</div>
+    </div>
+  </section>
+
+  <script src="lib/mini_gl_math.js"></script>
+  <script src="lib/gl_shader_utils.js"></script>
+  <script src="shaders/hamiltonian_field.glsl.js"></script>
+  <script src="js/sim_engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
